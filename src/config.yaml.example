@@ -1,0 +1,35 @@
+# Hermes Agent WSL Workflow Configuration
+# Copy this file to config.yaml and fill in your API keys
+
+providers:
+  deepseek:
+    api_key: ""  # Your DeepSeek API key
+    base_url: https://api.deepseek.com
+    models:
+      - deepseek-chat
+      - deepseek-coder
+    priority: 1
+
+  minimax:
+    api_key: ""  # Your MiniMax API key  
+    base_url: https://api.minimaxi.com
+    models:
+      - MiniMax-M2.7
+      - abab6.5s
+    priority: 2
+
+network:
+  proxy_check: true
+  proxy_host: localhost
+  proxy_port: 7890  # Clash default
+  dns_servers:
+    - 223.5.5.5    # AliDNS
+    - 119.29.29.29 # DNSPod
+  timeout: 30
+
+workflow:
+  max_retries: 3
+  auto_failover: true
+  token_budget: 500000
+  log_level: INFO
+  log_file: logs/workflow.log
